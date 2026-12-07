@@ -38,6 +38,22 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Configure Android Gradle for plugins
+        run: |
+          python3 -c '
+          from pathlib import Path
+          for gradle_file in Path("android").rglob("build.gradle*"):
+              txt = gradle_file.read_text(encoding="utf-8")
+              if "isCoreLibraryDesugaringEnabled" not in txt and "coreLibraryDesugaringEnabled" not in txt:
+                  if "compileOptions {" in txt:
+                      txt = txt.replace("compileOptions {", "compileOptions {\n        isCoreLibraryDesugaringEnabled = true", 1)
+                  elif "compileOptions{" in txt:
+                      txt = txt.replace("compileOptions{", "compileOptions{\n        isCoreLibraryDesugaringEnabled = true", 1)
+              if "desugar_jdk_libs" not in txt and "dependencies {" in txt:
+                  txt = txt.replace("dependencies {", "dependencies {\n    coreLibraryDesugaring(\"com.android.tools:desugar_jdk_libs:2.1.4\")", 1)
+              gradle_file.write_text(txt, encoding="utf-8")
+          '
+
       - name: Build Release APK
         run: flutter build apk --release
 

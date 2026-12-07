@@ -1,0 +1,30 @@
+name: smart_inventory_app
+description: تطبيق إدارة المنتجات والكميات وتنبيهات الصلاحية وتصدير PDF و Word بدون إنترنت
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  flutter_local_notifications: ^17.2.3
+  pdf: ^3.11.1
+  printing: ^5.13.3
+  share_plus: ^10.0.2
+  intl: ^0.19.0
+  archive: ^3.6.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

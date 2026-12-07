@@ -1,4 +1,4 @@
-name: Build Flutter Release APK
+name: Build Flutter Release APKname: Build Flutter Release APK
 
 on:
   push:
@@ -13,16 +13,27 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
-          java-version: '17'
+          distribution: temurin
+          java-version: "17"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
-          channel: 'stable'
+          flutter-version: "3.27.0"
+          channel: stable
+
+      - name: Rebuild clean Flutter app with user files
+        run: |
+          mkdir -p /tmp/user_src
+          cp -r lib /tmp/user_src/
+          cp pubspec.yaml /tmp/user_src/
+          rm -rf android ios web linux macos windows test
+          flutter create -t app --org com.example.inventory .
+          rm -rf lib
+          cp -r /tmp/user_src/lib ./lib
+          cp /tmp/user_src/pubspec.yaml ./pubspec.yaml
 
       - name: Install dependencies
         run: flutter pub get
